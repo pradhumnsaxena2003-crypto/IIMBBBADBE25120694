@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Professional Resume</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Core Variables & Reset --- */
+        :root {
+            --sidebar-bg: #1e293b; /* Deep slate */
+            --sidebar-text: #f8fafc;
+            --main-bg: #ffffff;
+            --main-text: #334155;
+            --accent-color: #0ea5e9; /* Vibrant teal/blue */
+            --light-gray: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--main-text);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* --- Layout --- */
+        .resume-container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            background: var(--main-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* --- Sidebar (Left) --- */
+        .sidebar {
+            width: 35%;
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .profile-header {
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+        }
+
+        /* Placeholder for a profile picture */
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            margin: 0 auto 15px auto;
+            border: 4px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .profile-header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        .profile-header h2 {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .contact-item i {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-section h3 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-section h3 i {
+            color: var(--accent-color);
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* --- Main Content (Right) --- */
+        .main-content {
+            width: 65%;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--sidebar-bg);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--light-gray);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            height: 2px;
+            width: 50px;
+            background-color: var(--accent-color);
+        }
+
+        .about-text {
+            color: #475569;
+            text-align: justify;
+        }
+
+        /* Timeline / Experience items */
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--sidebar-bg);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        .timeline-subtitle {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #64748b;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .timeline-details {
+            list-style-type: none;
+            padding-left: 15px;
+        }
+
+        .timeline-details li {
+            position: relative;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .timeline-details li::before {
+            content: '▹';
+            position: absolute;
+            left: -15px;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .resume-container {
+                flex-direction: column;
+            }
+            .sidebar, .main-content {
+                width: 100%;
+            }
+            .sidebar {
+                padding: 30px 20px;
+            }
+            .main-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        
+        <aside class="sidebar">
+            <div class="profile-header">
+                <div class="profile-pic">PS</div> 
+                <h1>Pradhumn Saxena</h1>
+                <h2>Aspiring Business & Data Analyst and Life Sciences Consultant  </h2>
+            </div>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Indore, Madhya Pradesh</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>pradhumnsaxena2003@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+91 9770111565</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <span>linkedin.com/in/</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fas fa-tools"></i> Core Skills</h3>
+                <div class="skills-container">
+                    <span class="skill-tag">Communication Skills</span>
+                    <span class="skill-tag">Probability & Statistics</span>
+                    <span class="skill-tag">Data Distributions</span>
+                    <span class="skill-tag">Financial Ratios</span>
+                    <span class="skill-tag">Entrepreneurship Theory</span>
+                    <span class="skill-tag">Data Analysis</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <div style="margin-bottom: 15px;">
+                    <div style="font-weight: 600; color: white;">Bachelor of Business Administration </div>
+                    <div style="font-size: 0.85rem; color: var(--accent-color);">Indian Institute of Management, Bangalore</div>
+                    <div style="font-size: 0.8rem; color: #cbd5e1;">Graduating 2028</div>
+					<div style="font-weight: 600; color: white;">Bachelor of Science </div>
+                    <div style="font-size: 0.85rem; color: var(--accent-color);">Holkar Science College, Indore</div>
+                    <div style="font-size: 0.8rem; color: #cbd5e1;">Graduating 2028</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section>
+                <h2 class="section-title">Professional Profile</h2>
+                <p class="about-text">
+				Ambitious and highly analytical dual-degree student pursuing a BBA in Digital Business & Entrepreneurship at IIM Bangalore and a BSc in Life Sciences. Passionate about bridging the gap between scientific innovation and commercial viability. Equipped with a strong foundation in statistical analysis, financial frameworks, and life sciences, I am driven to apply entrepreneurial strategies to disrupt traditional markets and build scalable, data-driven solutions in the biotech and digital sectors.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="section-title">Core competencies & Acedemic Endeavors</h2>
+                
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-title">Core Competencies</span>
+                        <span class="timeline-date"></span>
+                    </div>
+                    <div class="timeline-subtitle"></div>
+                    <ul class="timeline-details">
+                        <li>Business & Strategy: Digital Entrepreneurship, Market Evolution Analysis, "Creative Destruction" Frameworks, Business Scaling.</li>
+                        <li>Traced the product evolution from early iterations (Gianduja) to the modern global commodity of Nutella, evaluating supply chain and marketing strategies.</li>
+						<li>Quantitative & Financial: Statistical Modeling (Normal, Exponential, Poisson, Binomial), Financial Ratio Analysis, Corporate Accounting Principles.<li>
+                        <li>Scientific & Laboratory: Biochemical Analysis, Microbiological Assays, Scientific Data Interpretation, Research Methodology.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-title">Academic Endeavors</span>
+                        <span class="timeline-date"></span>
+                    </div>
+                    <div class="timeline-subtitle">Academic Endeavours</div>
+                    <ul class="timeline-details">
+                        <li>Quantitative Business Analysis & Financial Strategy
+IIM Bangalore | Academic Coursework & Modeling
+
+Engineered statistical risk assessment models utilizing continuous and discrete probability distributions to forecast digital business outcomes.
+
+Analyzed complex corporate datasets to calculate key liquidity and profitability ratios, providing data-driven insights into organizational health.
+
+Applied advanced accounting principles to evaluate the financial viability of emerging digital business models.</li>
+                        <li>Market Evolution & Entrepreneurial Strategy
+IIM Bangalore | Strategic Case Studies
+
+Analyzed the mechanics of global brand scaling, specifically evaluating how severe resource constraints drive supply chain adaptation and product innovation.
+
+Applied theories of entrepreneurial innovation and creative destruction to identify opportunities for disruption in traditional markets.
+
+Evaluated long-term market dominance strategies and the historical evolution of consumer products into global commodities.</li>
+                        <li>Biochemical & Microbiological Research
+BSc Program | Laboratory & Analytical Coursework
+
+Conducted rigorous laboratory experiments focusing on microbial genetics, enzyme kinetics, or cellular metabolism.
+
+Utilized advanced laboratory techniques including [ PCR, chromatography, spectrophotometry] to isolate and analyze biological samples.</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
